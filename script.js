@@ -8,18 +8,32 @@
 
 /* ---------- Configuración (única fuente de verdad) ---------- */
 const WHATSAPP_NUMERO = '528681159959';        // Vacío = se oculta WhatsApp y queda solo el correo
-const YOUTUBE_URLS = {                          // clave = data-yt-link de la tarjeta en index.html; sin enlace = sigue "Próximamente"
-  zuniga:   'https://youtu.be/jU-wkTuVCsk',     // Entrevista · Luis Zúñiga
-  fajardo:  'https://youtu.be/1wNXPG8xSfs',     // Entrevista · Ramón Fajardo
-  garcia:   'https://youtu.be/tIT7Ye97F1Y',     // Entrevista · Joaquín García Quintana
-  addis:    'https://youtu.be/e0ZViQ3-WIA',     // Entrevista · Addis Abeba Santacruz
-  cisneros: 'https://youtu.be/4p2nXUZ-mGA',     // Entrevista · Carolina Cisneros
-  castro:   'https://youtu.be/I5vXjjAGTeE',     // Entrevista · Ana Karen Castro
-  zamora:   'https://youtu.be/_utwPb2YWzY',     // Entrevista · Marco A. Zamora
-  cruce:    'https://youtu.be/wbyuEvosIlI',     // Obra · El cruce
-  arbol:    'https://youtu.be/pa4SwiltjuM',     // Obra · El árbol
-  sorjuana: 'https://youtu.be/nhSSVqtmLkw'      // Obra · Transfiguraciones de Sor Juana
-  // lopez: 'https://youtu.be/…'                // Entrevista · Oscar Luis López Carreón (aún sin video)
+const YOUTUBE_URLS = {                          // clave = data-yt-link de la tarjeta en index.html (miniatura: assets/img/videos/<clave>.jpg); sin enlace la tarjeta no se vuelve clicable
+  zuniga:          'https://youtu.be/jU-wkTuVCsk',   // Entrevista · Luis Zúñiga
+  fajardo:         'https://youtu.be/1wNXPG8xSfs',   // Entrevista · Ramón Fajardo
+  lopez:           'https://youtu.be/MDAapksFcMY',   // Entrevista · Oscar Luis López Carreón
+  cisneros:        'https://youtu.be/4p2nXUZ-mGA',   // Entrevista · Carolina Cisneros
+  addis:           'https://youtu.be/e0ZViQ3-WIA',   // Entrevista · Addis Abeba Santacruz
+  zamora:          'https://youtu.be/_utwPb2YWzY',   // Entrevista · Marco A. Zamora
+  'nancy-garcia':  'https://youtu.be/E7dBwHVKR-w',   // Entrevista · Nancy García Sierra
+  castillo:        'https://youtu.be/sm_1Fo0lii8',   // Entrevista · Eduardo Castillo
+  silveira:        'https://youtu.be/bWPKmZZHCMY',   // Entrevista · Verilú Silveira
+  'garcia-quintana':'https://youtu.be/tIT7Ye97F1Y',  // Entrevista · Joaquín García Quintana
+  castro:          'https://youtu.be/I5vXjjAGTeE',   // Entrevista · Ana Karen Castro
+  trujillo:        'https://youtu.be/dff7oVWz7Cc',   // Entrevista · Cristina Trujillo «Cristina Blanco»
+  galeana:         'https://youtu.be/wzSAdRb6IeI',   // Entrevista · Ramiro Galeana
+  'oscar-garcia':  'https://youtu.be/mIoayoUKTG8',   // Entrevista · Oscar García Sierra
+  garza:           'https://youtu.be/QaLl9EDt1W8',   // Entrevista · Jaime A. Garza Salinas
+  martinez:        'https://youtu.be/ZFasGQ-oNfs',   // Entrevista · Gregorio Martínez
+  salveq:          'https://youtu.be/GNt4ujT2nn8',   // Entrevista · Froylan Salveq
+  izaguirre:       'https://youtu.be/fe3DaamGBJU',   // Entrevista · Arnoldo «Nono» Izaguirre
+  maldonado:       'https://youtu.be/3Hyr9oAmAhQ',   // Entrevista · José Luis Maldonado
+  bernal:          'https://youtu.be/UopXJYQdjUU',   // Entrevista · Jesús A. Bernal Herrera
+  escamilla:       'https://youtu.be/7cXj0SSSY5c',   // Entrevista · Paulo Escamilla
+  sanchez:         'https://youtu.be/CrCs82-gWuQ',   // Entrevista · Justo Sánchez
+  cruce:           'https://youtu.be/wbyuEvosIlI',   // Obra · El cruce
+  arbol:           'https://youtu.be/pa4SwiltjuM',   // Obra · El árbol
+  sorjuana:        'https://youtu.be/nhSSVqtmLkw'    // Obra · Transfiguraciones de Sor Juana
 };
 const MENSAJE_BASE = 'Hola, vi la página de Memorabilia Teatral Matamorense y quiero participar.';
 const EMAIL = 'memorabilateatralmatamorense@gmail.com';
@@ -265,7 +279,7 @@ const applyDib = q => {
 };
 
 /* ---------- Estado suavizado (lerp) de efectos ligados al scroll ---------- */
-const tun = { pista: $('#tunelPista'), mundo: $('#tunelMundo'), figs: $$('.tf'), intro: $('#tunelIntro'), cont: $('#tunelCont'), fin: $('#tunelFin'), N: 0, SP: 520, last: -1 };
+const tun = { pista: $('#tunelPista'), mundo: $('#tunelMundo'), figs: $$('.tf'), intro: $('#tunelIntro'), cont: $('#tunelCont'), fondo: $('#tunelFondo'), fin: $('#tunelFin'), N: 0, SP: 520, last: -1 };
 tun.N = tun.figs.length;
 const pap = { pista: $('#papelesPista'), track: $('#papelesTrack'), ghost: $('#h-pap'), dist: 0 };
 const ros = { pista: $('#rostrosPista'), clip: $('#clipIn') };
@@ -297,7 +311,10 @@ function applyTun(p) {
     f.style.pointerEvents = o > .6 ? 'auto' : 'none';
   });
   const idx = clamp(Math.round(d / tun.SP), 0, tun.N - 1) + 1;
-  if (idx !== tun.last && tun.cont) { tun.last = idx; tun.cont.textContent = `Pieza ${pad2(idx)} / ${pad2(tun.N)}`; }
+  if (idx !== tun.last && tun.cont) {
+    tun.last = idx; tun.cont.textContent = `Pieza ${pad2(idx)} / ${pad2(tun.N)}`;
+    if (tun.fondo) tun.fondo.textContent = tun.figs[idx - 1].dataset.fondo || '';   // el túnel mezcla piezas de varios fondos
+  }
   if (tun.intro) tun.intro.style.opacity = (1 - clamp(p * 7)).toFixed(2);
   if (tun.fin) { tun.fin.style.opacity = clamp((p - .86) * 9).toFixed(2); tun.fin.style.pointerEvents = p > .9 ? 'auto' : 'none'; }
 }
@@ -471,16 +488,33 @@ function lupas() {
 
 /* ---------- Visor (FLIP, teclado, swipe, miniaturas) ---------- */
 const PREF = 'whatsapp-image-2026-11-07-at-';
-const FOTO = k => { const [d, id] = k.split('/'); return `assets/img/${d}/${PREF}${id}.jpg`; };
+// Clave de pieza = «carpeta/id». Las piezas antiguas (zuniga, lopez, lopez-docs) usan el nombre original de WhatsApp (id que empieza con «12-»);
+// las nuevas viven en assets/img/<carpeta>/NN.jpg y su miniatura en assets/img/<carpeta>/t/NN.jpg.
+const ES_VIEJA = id => /^12-/.test(id);
+const FOTO = k => { const [d, id] = k.split('/'); return `assets/img/${d}/${ES_VIEJA(id) ? PREF : ''}${id}.jpg`; };
+const MINI = k => { const [d, id] = k.split('/'); return ES_VIEJA(id) ? FOTO(k) : `assets/img/${d}/t/${id}.jpg`; };
+const NUEVAS = (d, n) => Array.from({ length: n }, (_, i) => `${d}/${pad2(i + 1)}`);
 const ZUN = ['12-41-03-pm', '12-41-03-pm-2', '12-41-03-pm-3', '12-41-03-pm-4', '12-41-03-pm-5', '12-41-03-pm-6', '12-41-03-pm-7', '12-41-03-pm-8', '12-41-03-pm-10', '12-41-03-pm-14',
   '12-41-04-pm-9', '12-41-04-pm-10', '12-41-04-pm-11', '12-41-04-pm-12', '12-41-04-pm-15', '12-41-04-pm-16', '12-41-04-pm-21', '12-41-04-pm-22', '12-41-04-pm-23'].map(i => 'zuniga/' + i);
 const LOP = ['12-52-10-pm', '12-52-14-pm', '12-52-15-pm-1', '12-52-19-pm', '12-52-19-pm-2', '12-52-20-pm', '12-52-20-pm-2', '12-52-20-pm-4', '12-52-21-pm', '12-52-21-pm-1', '12-52-21-pm-2',
   '12-52-22-pm', '12-52-22-pm-1', '12-52-22-pm-2', '12-52-22-pm-3', '12-52-23-pm', '12-52-23-pm-1', '12-52-23-pm-2', '12-52-23-pm-3', '12-52-23-pm-4', '12-52-25-pm', '12-52-25-pm-1'].map(i => 'lopez/' + i)
-  .concat(['12-46-01-pm', '12-46-01-pm-1', '12-46-02-pm', '12-46-02-pm-1', '12-46-02-pm-2', '12-46-02-pm-3', '12-46-02-pm-4', '12-46-02-pm-5', '12-46-02-pm-6', '12-46-02-pm-7'].map(i => 'lopez-docs/' + i));
+  .concat(['12-46-01-pm', '12-46-01-pm-1', '12-46-02-pm', '12-46-02-pm-1', '12-46-02-pm-2', '12-46-02-pm-3', '12-46-02-pm-4', '12-46-02-pm-5', '12-46-02-pm-6', '12-46-02-pm-7'].map(i => 'lopez-docs/' + i))
+  .concat(NUEVAS('lopez-mas', 14));             // piezas nuevas de López Carreón (noviembre 2026)
 const AL_REVES = new Set(['lopez/12-52-19-pm-2', 'lopez/12-52-20-pm']);   // escaneos que vienen girados 180°
+// Para sumar piezas a una carpeta: copiar el archivo a assets/img/<carpeta>/NN.jpg (+ miniatura en t/) y subir el número aquí y en index.html.
 const SETS = {
   zuniga: { nombre: 'Fondo Luis Zúñiga', items: ZUN, alt: 'Fotografía de archivo del fondo Luis Zúñiga' },
-  lopez: { nombre: 'Fondo López Carreón', items: LOP, alt: 'Pieza de archivo del fondo López Carreón' }
+  lopez: { nombre: 'Fondo López Carreón', items: LOP, alt: 'Pieza de archivo del fondo López Carreón' },
+  mezura: { nombre: 'Fondo Carlos Mezura', items: NUEVAS('mezura', 14), alt: 'Documento de archivo del fondo Carlos Mezura' },
+  castillo: { nombre: 'Fondo Eduardo Castillo', items: NUEVAS('castillo', 16), alt: 'Pieza de archivo del fondo Eduardo Castillo' },
+  fajardo: { nombre: 'Fondo Ramón Fajardo', items: NUEVAS('fajardo', 18), alt: 'Pieza de archivo del fondo Ramón Fajardo' },
+  garcia: { nombre: 'Fondo Nancy García Sierra', items: NUEVAS('garcia', 6), alt: 'Fotografía de archivo del fondo Nancy García Sierra' },
+  cisneros: { nombre: 'Fondo Carolina Cisneros', items: NUEVAS('cisneros', 20), alt: 'Pieza de archivo del fondo Carolina Cisneros' },
+  silveira: { nombre: 'Fondo Verilú Silveira', items: NUEVAS('silveira', 5), alt: 'Fotografía de archivo del fondo Verilú Silveira' },
+  addis: { nombre: 'Fondo Addis Abeba Santacruz', items: NUEVAS('addis', 17), alt: 'Pieza de archivo del fondo Addis Abeba Santacruz' },
+  brayda: { nombre: 'Fondo Rodríguez Brayda', items: NUEVAS('brayda', 10), alt: 'Pieza de archivo del fondo Rodríguez Brayda' },
+  zamora: { nombre: 'Fondo Marco A. Zamora', items: NUEVAS('zamora', 8), alt: 'Pieza de archivo del fondo Marco A. Zamora' },
+  mancilla: { nombre: 'Fondo Armando Mancilla', items: NUEVAS('mancilla', 20), alt: 'Pieza de archivo del fondo Armando Mancilla' }
 };
 const V = { el: $('#visor'), img: $('#vImg'), cont: $('#vCont'), fondo: $('#vFondo'), tira: $('#vTira'), cerrar: $('#vCerrar'), prev: $('#vPrev'), next: $('#vNext'), esc: $('#vEsc') };
 const vs = { open: false, set: null, key: '', i: 0, flip: null, prevFocus: null };
@@ -529,7 +563,7 @@ function abrirVisor(key, i, origen) {
     set.items.forEach((k, j) => {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', `Ir a la pieza ${j + 1}`);
-      const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = FOTO(k);
+      const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = MINI(k);
       if (AL_REVES.has(k)) im.style.rotate = '180deg';
       b.appendChild(im);
       b.addEventListener('click', () => mostrar(j));
@@ -637,6 +671,17 @@ function formulario() {
   });
 }
 
+/* ---------- Aviso «sitio en construcción»: se puede cerrar; vuelve en la siguiente visita ---------- */
+function avisoObra() {
+  const a = $('#avisoObra'), x = $('#avisoObraX');
+  if (!a) return;
+  try { if (sessionStorage.getItem('aviso-obra') === '1') { a.hidden = true; return; } } catch (_) { /* almacenamiento bloqueado: se muestra */ }
+  if (x) x.addEventListener('click', () => {
+    a.hidden = true;
+    try { sessionStorage.setItem('aviso-obra', '1'); } catch (_) { /* ignorar */ }
+  });
+}
+
 /* ---------- Varios ---------- */
 function varios() {
   const arriba = $('#arriba');
@@ -657,6 +702,7 @@ lupas();
 initVisor();
 entrevistas();
 formulario();
+avisoObra();
 varios();
 magneticos();
 

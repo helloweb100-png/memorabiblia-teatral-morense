@@ -271,6 +271,7 @@ html.js:not(.listo) .hi{opacity:0;transform:translateY(24px)}
 .carpeta.fantasma .carp-cuerpo,.fantasma-c{cursor:default;background:transparent;border:2px dashed var(--kraft-oscuro);box-shadow:none;border-radius:6px 14px 14px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:22px;text-align:center;color:var(--kraft-oscuro);animation:parpadeo 4s ease-in-out infinite;transform-style:flat}
 .carpeta.fantasma:nth-child(4) .fantasma-c{animation-delay:-1s}.carpeta.fantasma:nth-child(5) .fantasma-c{animation-delay:-2s}.carpeta.fantasma:nth-child(6) .fantasma-c{animation-delay:-3s}
 .carpeta.fantasma .carp-leng{background:transparent;border:0;color:var(--kraft-oscuro)}
+.carp-fin{text-align:center;padding-inline:var(--pad);margin-top:clamp(20px,4vw,44px)}
 .fant-t{font:italic 300 20px/1.3 var(--f-ed);color:var(--tinta);opacity:.75}
 @keyframes parpadeo{0%,100%{opacity:.55}50%{opacity:1}}
 
@@ -291,7 +292,7 @@ html.js:not(.listo) .hi{opacity:0;transform:translateY(24px)}
 
 /* Modo escenario: solo si script.js está vivo y no hay reduced-motion */
 html.mo .tunel{padding:0}
-html.mo .tunel-pista{height:500vh;position:relative}
+html.mo .tunel-pista{height:calc(var(--n,14)*36vh);position:relative}   /* --n = número de piezas (ver index.html) */
 html.mo .tunel-fijo{position:sticky;top:0;height:100svh;max-width:none;padding:0;overflow:hidden;
   background:radial-gradient(90% 70% at 50% 40%,#2a1a14 0,var(--tinta) 70%)}
 html.mo .polvo-t{display:block;opacity:.7}
@@ -343,13 +344,23 @@ html.mo .tunel-fin{position:absolute;left:0;right:0;bottom:12%;margin:0;z-index:
 .onda{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;max-width:100%;overflow:hidden}
 .onda i{display:block;width:3px;height:100%;border-radius:2px;background:var(--naranja-vivo);transform-origin:50% 50%;animation:onda 1.2s ease-in-out infinite alternate}
 @keyframes onda{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
-.eps{margin-top:clamp(28px,4vw,48px);display:grid;gap:12px}
-.ep{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:18px 20px;border:1px solid rgba(200,165,123,.3);border-radius:14px;background:rgba(246,241,232,.04);transition:background .3s,border-color .3s}
-.ep:hover{background:rgba(246,241,232,.09);border-color:var(--kraft)}
-.ep-k{grid-column:1;color:var(--kraft);font-size:10.5px}
-.ep h3{grid-column:1;font:400 clamp(20px,2.6vw,28px)/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
-.chip{grid-column:2;grid-row:1/3;border:1px solid var(--kraft);color:var(--luz);padding:.45em .9em;border-radius:999px;font-size:10px;white-space:nowrap}
-.ep-ver{grid-column:2;grid-row:1/3;color:var(--luz);font-weight:700;font-size:14px}
+.eps{margin-top:clamp(28px,4vw,48px);display:grid;gap:14px}
+.ep{position:relative;display:flex;flex-direction:column;border:1px solid rgba(200,165,123,.3);border-radius:14px;overflow:hidden;background:rgba(246,241,232,.04);transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.ep:hover{background:rgba(246,241,232,.09);border-color:var(--kraft);transform:translateY(-3px)}
+.ep:has(.ep-ver:focus-visible){outline:2px solid var(--luz);outline-offset:3px}
+.ep-img{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:rgba(0,0,0,.35)}
+.ep-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.9);transition:transform .7s var(--ease),filter .4s}
+.ep:hover .ep-img img{transform:scale(1.05);filter:none}
+.ep-play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:rgba(20,13,11,.62);color:var(--luz);border:1px solid rgba(255,226,176,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .4s var(--ease),background .3s}
+.ep-play svg{width:20px;height:20px;margin-left:2px}
+.ep:hover .ep-play{transform:scale(1.12);background:var(--rojo)}
+.ep-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px 18px}
+.ep-k{color:var(--kraft);font-size:10.5px}
+.ep h3{font:400 clamp(19px,2.2vw,24px)/1.12 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.chip{border:1px solid var(--kraft);color:var(--luz);padding:.45em .9em;border-radius:999px;font-size:10px;white-space:nowrap;margin-top:6px}
+.ep-ver{margin-top:8px;color:var(--luz);font-weight:700;font-size:14px}
+.ep-ver::after{content:"";position:absolute;inset:0;z-index:2}
+.ep:hover .ep-ver{text-decoration:underline;text-underline-offset:4px}
 .cta-par{display:flex;flex-wrap:wrap;gap:12px}
 .ep-fant{border-style:dashed;opacity:.65}
 .ep-fant h3{color:var(--kraft)}
@@ -463,6 +474,17 @@ html.mo .rostros-fijo{position:sticky;top:0}
 html.js .wa-flot:not(.on){opacity:0;pointer-events:none;transform:translateY(20px)}
 html.rv-todo .wa-flot{opacity:1;pointer-events:auto;transform:none}
 
+/* Aviso «sitio en construcción» (abajo a la izquierda; se puede cerrar) */
+.aviso-obra{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:110;display:flex;align-items:center;gap:12px;max-width:min(380px,calc(100vw - 104px));padding:6px 4px 6px 16px;border-radius:16px;background:rgba(20,13,11,.93);color:var(--papel);border:1px solid rgba(200,165,123,.5);box-shadow:0 14px 34px -14px #000;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;line-height:1.4;animation:avisoEntra .8s var(--ease) 2.6s both}
+.aviso-obra[hidden]{display:none}
+.aviso-obra p{margin:0}
+.aviso-obra b{color:var(--luz)}
+.ao-punto{flex:none;width:9px;height:9px;border-radius:50%;background:var(--naranja-vivo);animation:aoPulso 2s ease-out infinite}
+.ao-x{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;color:var(--papel);opacity:.75;transition:opacity .3s,background .3s}
+.ao-x:hover{opacity:1;background:rgba(246,241,232,.12)}
+@keyframes avisoEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aoPulso{0%{box-shadow:0 0 0 0 rgba(240,122,50,.65)}100%{box-shadow:0 0 0 9px rgba(240,122,50,0)}}
+
 /* ===== 19 · Visor ===== */
 .visor{position:fixed;inset:0;z-index:500;display:grid;grid-template-rows:1fr auto auto;color:var(--papel);opacity:0;transition:opacity .35s}
 .visor.abierto{opacity:1}
@@ -562,8 +584,6 @@ html.rv-todo .wa-flot{opacity:1;pointer-events:auto;transform:none}
   .carpetas{grid-template-columns:repeat(4,1fr)}
   .tunel-mundo{grid-template-columns:repeat(4,1fr)}
   .eps{grid-template-columns:repeat(4,1fr)}
-  .ep{grid-template-columns:1fr;gap:6px}
-  .ep .chip,.ep .ep-ver{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
 }
 
 /* ===== 24 · Efectos de scroll nativos (solo con soporte) ===== */
@@ -583,5 +603,5 @@ html.rv-todo .wa-flot{opacity:1;pointer-events:auto;transform:none}
   .mq:nth-child(2){display:none}
   .polvo,.haz,.anillo-txt{display:none}
   html.js .rv,html.js:not(.listo) .l,html.js:not(.listo) .hi{opacity:1;transform:none}
-  .cine .play,.mp-btn,.wa-halo{animation:none}
+  .cine .play,.mp-btn,.wa-halo,.ao-punto{animation:none}
 }

@@ -7,3 +7,6 @@ Thumbs.db
 .DS_Store
 *.log
 .cache/
+
+# Material crudo del cliente (WhatsApp): no se sube ni al repo ni al deploy
+cambios/
